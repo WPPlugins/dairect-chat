@@ -15,19 +15,18 @@ function dairect_chat_handle_ajax() {
   $settings = dairect_chat_get_settings();
   $api_key = getenv('GEMINI_API_KEY');
 
-  // Line 19 over-sanitized for Plugin Review
-  $session_raw = isset($_SESSION['dairect_chat_history']) 
+  // Properly sanitized session history
+  $session_raw = isset($_SESSION['dairect_chat_history']) && is_array($_SESSION['dairect_chat_history'])
     ? array_map(function($entry) {
         return [
           'role' => sanitize_text_field(wp_unslash($entry['role'] ?? '')),
           'parts' => array_map(function($part) {
             return ['text' => sanitize_text_field(wp_unslash($part['text'] ?? ''))];
-          }, wp_unslash($entry['parts'] ?? []))
+          }, is_array($entry['parts'] ?? null) ? wp_unslash($entry['parts']) : [])
         ];
-      }, wp_unslash((array) sanitize_text_field(json_encode($_SESSION['dairect_chat_history'] ?? []))))
+      }, wp_unslash($_SESSION['dairect_chat_history']))
     : [];
 
-  // Line 27 over-sanitized too
   $firstMsg = isset($session_raw[0]['parts'][0]['text'])
     ? sanitize_text_field($session_raw[0]['parts'][0]['text'])
     : '';

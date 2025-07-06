@@ -3,7 +3,7 @@ Contributors: rsnare
 Tags: ai, chatbot, gemini, widget, llm  
 Requires at least: 6.0  
 Tested up to: 6.8  
-Stable tag: 1.1.3  
+Stable tag: 1.1.4  
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,13 +48,16 @@ Not yet, but future versions will support multiple providers.
 2. Front-end widget with configurable behavior and voice button
 
 == Changelog ==
+= 1.1.4 =
+* Fix: Chat API handler now supports multi-turn conversations consistently
+* Improved sanitization compliance for WordPress Plugin Directory review
 = 1.1.3 =
 * First public GitHub release
 * System instruction injection and admin tester support
 * Stable shortcode and styling foundation
 
 == Upgrade Notice ==
-1.1.3 introduces session memory, shortcode embed, and admin config — recommended for all users.
+1.1.4 introduces session memory, shortcode embed, and admin config — recommended for all users.
 
 == License ==
 GPLv2 or later — Fork freely, build professionally.
