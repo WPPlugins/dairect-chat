@@ -1,16 +1,13 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) exit;
 
-function dairect_chat_get_settings() {
-  return wp_parse_args(
-    get_option('dairect_chat_settings', []),
-    [
-      'model' => 'gemini-pro',
-      'temperature' => 0.7,
-      'topP' => 1.0,
-      'maxTokens' => 1024,
-      'timeout' => 20,
-      'system_instruction' => 'You are a helpful AI assistant.'
-    ]
-  );
+/**
+ * Shared settings getter — returns the dairect_chat_settings option array.
+ * Loaded first in dairect-chat.php so every include can call this safely.
+ */
+if ( ! function_exists( 'dairect_chat_get_settings' ) ) {
+    function dairect_chat_get_settings() {
+        $opts = get_option( 'dairect_chat_settings', array() );
+        return is_array( $opts ) ? $opts : array();
+    }
 }
